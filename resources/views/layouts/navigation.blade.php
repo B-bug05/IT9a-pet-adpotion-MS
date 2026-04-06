@@ -5,8 +5,8 @@
             <div class="flex">
                 <!-- Logo -->
                 <div class="shrink-0 flex items-center">
-                    <a href="{{ route('dashboard') }}">
-                        <x-application-logo class="block h-9 w-auto fill-current text-gray-800" />
+                    <a href="{{ route('dashboard') }}" class="text-orange-600 font-bold text-2xl">
+                        🐾 PetAdopt<span class="text-gray-800">MS</span>
                     </a>
                 </div>
 
@@ -15,6 +15,18 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+
+                    <!-- Task 5: Add Pet Gallery Link -->
+                    <x-nav-link :href="route('pets.index')" :active="request()->routeIs('pets.index')">
+                        {{ __('Browse Pets') }}
+                    </x-nav-link>
+
+                    <!-- Task 3: RBAC - Hide "Add Pet" from Adopters -->
+                    @if(Auth::user()->role !== 'adopter')
+                        <x-nav-link :href="route('pets.create')" :active="request()->routeIs('pets.create')">
+                            {{ __('Add New Pet') }}
+                        </x-nav-link>
+                    @endif
                 </div>
             </div>
 

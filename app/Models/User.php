@@ -22,6 +22,7 @@ class User extends Authenticatable
         'name',
         'email',
         'password',
+        'role',
     ];
 
     /**
@@ -46,4 +47,9 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function isAdmin() { return $this->role === 'admin'; }
+    public function isManager() { return $this->role === 'manager'; }
+    public function isStaff() { return $this->role === 'staff'; }
+    public function isAdopter() { return $this->role === 'adopter'; }
 }
