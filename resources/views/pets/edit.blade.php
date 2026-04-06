@@ -19,6 +19,13 @@
                             <x-text-input name="name" value="{{ $pet->name }}" class="block mt-1 w-full border-orange-200" required />
                         </div>
                         <div>
+                            <x-input-label for="gender" value="Gender" />
+                            <select name="gender" class="block mt-1 w-full border-orange-200 rounded-md shadow-sm">
+                                <option value="Male" {{ $pet->gender == 'Male' ? 'selected' : '' }}>Male</option>
+                                <option value="Female" {{ $pet->gender == 'Female' ? 'selected' : '' }}>Female</option>
+                            </select>
+                        </div>
+                        <div>
                             <x-input-label for="status" value="Adoption Status" />
                             <select name="status" class="block mt-1 w-full border-orange-200 rounded-md shadow-sm">
                                 <option value="available" {{ $pet->status == 'available' ? 'selected' : '' }}>Available</option>

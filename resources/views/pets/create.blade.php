@@ -42,6 +42,13 @@
                                 <x-input-label for="age" :value="__('Age (Years)')" class="text-sm font-bold text-gray-600 uppercase" />
                                 <x-text-input id="age" name="age" type="number" class="w-full border-gray-200" required />
                             </div>
+                            <div class="space-y-2">
+                                <x-input-label for="gender" :value="__('Gender')" class="text-sm font-bold text-gray-600 uppercase" />
+                                <select name="gender" class="w-full border-gray-200 rounded-lg shadow-sm focus:border-orange-500 focus:ring-orange-500" required>
+                                    <option value="Male">Male</option>
+                                    <option value="Female">Female</option>
+                                </select>
+                            </div>
                         </div>
                     </div>
 
